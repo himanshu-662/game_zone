@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { holdSlotInDb } from '@/lib/services/booking';
 import { createBookingSchema } from '@/lib/types';
 
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = createBookingSchema.parse(body);
 
-    const result = mutateDb((db) =>
+    const result = await mutateDbAsync((db) =>
       holdSlotInDb(db, {
         zoneId: parsed.zoneId,
         stationId: parsed.stationId,

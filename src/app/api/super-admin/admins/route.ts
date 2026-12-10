@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb, readDb } from '@/lib/db/store';
+import { mutateDbAsync, readDbAsync } from '@/lib/db/store';
 import { recordAuditLog, requireRole } from '@/lib/services/tenant';
 import { ALL_ADMIN_PERMISSIONS, type AdminInvitation } from '@/lib/types';
 
@@ -11,7 +11,7 @@ export async function GET() {
   try {
     const session = await getSession();
     requireRole(session, ['super_admin']);
-    const db = readDb();
+    const db = await readDbAsync();
 
     return NextResponse.json({
       admins: db.profiles
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = inviteAdminSchema.parse(body);
 
-    const invitation = mutateDb((db) => {
+    const invitation = await mutateDbAsync((db) => {
       const token = `INV-${randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase()}`;
       const created: AdminInvitation = {
         id: `inv-${randomUUID().slice(0, 8)}`,
@@ -105,7 +105,7 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const parsed = updateProfileSchema.parse(body);
 
-    const updated = mutateDb((db) => {
+    const updated = await mutateDbAsync((db) => {
       if (parsed.invitationId && parsed.revokeInvitation) {
         const inv = db.adminInvitations.find((i) => i.id === parsed.invitationId);
         if (!inv) return null;

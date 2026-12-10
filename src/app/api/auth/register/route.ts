@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-utils';
 import { hashPassword } from '@/lib/auth/crypto';
 import { createSessionCookie } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { registerSchema, type Profile } from '@/lib/types';
 
 export async function POST(request: Request) {
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     const parsed = registerSchema.parse(body);
     const email = parsed.email.trim().toLowerCase();
 
-    const user = mutateDb((db) => {
+    const user = await mutateDbAsync((db) => {
       const existing = db.profiles.find((p) => p.email.toLowerCase() === email);
       if (existing) {
         return null;

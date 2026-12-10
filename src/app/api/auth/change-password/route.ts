@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { hashPassword, verifyPassword } from '@/lib/auth/crypto';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb, readDb } from '@/lib/db/store';
+import { mutateDbAsync, readDbAsync } from '@/lib/db/store';
 import { recordAuditLog, requireRole } from '@/lib/services/tenant';
 
 const changePasswordSchema = z.object({
@@ -15,7 +15,7 @@ export async function GET() {
   try {
     const session = await getSession();
     const user = requireRole(session, ['customer', 'admin', 'super_admin']);
-    const db = readDb();
+    const db = await readDbAsync();
     const profile = db.profiles.find((p) => p.id === user.userId);
     return NextResponse.json({
       knownDevices: profile?.knownDevices ?? [],
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { currentPassword, newPassword } = changePasswordSchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       const profile = db.profiles.find((p) => p.id === user.userId);
       if (!profile || !verifyPassword(currentPassword, profile.passwordHash)) {
         return { error: 'Current password is incorrect.', status: 401 as const };
@@ -71,7 +71,7 @@ export async function DELETE(request: Request) {
     const body = await request.json();
     const { deviceId } = revokeDeviceSchema.parse(body);
 
-    const knownDevices = mutateDb((db) => {
+    const knownDevices = await mutateDbAsync((db) => {
       const profile = db.profiles.find((p) => p.id === user.userId);
       if (!profile) return [];
       profile.knownDevices = profile.knownDevices.filter((d) => d !== deviceId);

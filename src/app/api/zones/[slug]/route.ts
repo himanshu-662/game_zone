@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
-import { readDb } from '@/lib/db/store';
+import { readDbAsync } from '@/lib/db/store';
 
 export async function GET(
   _request: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await context.params;
-  const db = readDb();
+  const db = await readDbAsync();
   const zone = db.gamingZones.find((z) => z.slug === slug && z.status === 'approved');
 
   if (!zone) {

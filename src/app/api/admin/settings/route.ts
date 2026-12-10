@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { requireRole } from '@/lib/services/tenant';
 
 const updateSettingsSchema = z.object({
@@ -33,7 +33,7 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const parsed = updateSettingsSchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       if (typeof parsed.billingEnabled === 'boolean') {
         db.platformSettings.billingEnabled = parsed.billingEnabled;
       }

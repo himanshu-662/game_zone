@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { createSessionCookie } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { recordAuditLog } from '@/lib/services/tenant';
 
 const verifySchema = z.object({
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { challengeId, code } = verifySchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       const challenge = db.loginChallenges.find((c) => c.id === challengeId);
       if (!challenge || challenge.verified) {
         return { error: 'Invalid or already used verification challenge.', status: 400 as const };

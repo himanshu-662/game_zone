@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto';
 import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { requireRole, requireZoneAccess } from '@/lib/services/tenant';
 import { createStationSchema, type Station } from '@/lib/types';
 import { z } from 'zod';
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = ownerStationPayload.parse(body);
 
-    const station = mutateDb((db) => {
+    const station = await mutateDbAsync((db) => {
       requireZoneAccess(db, user, parsed.zoneId);
       const created: Station = {
         id: `st-${randomUUID().slice(0, 8)}`,

@@ -109,12 +109,6 @@ export async function hydrateDbFromSupabase(): Promise<DatabaseSchema> {
   if (!isSupabaseConfigured()) {
     return readDb();
   }
-  if (supabaseHydrated && supabaseCache) {
-    if (releaseExpiredHolds(supabaseCache)) {
-      await saveStateToSupabase(supabaseCache).catch(() => undefined);
-    }
-    return supabaseCache;
-  }
 
   const remote = await fetchStateFromSupabase().catch(() => null);
   if (remote) {
@@ -126,12 +120,18 @@ export async function hydrateDbFromSupabase(): Promise<DatabaseSchema> {
     return supabaseCache;
   }
 
+  if (supabaseHydrated && supabaseCache) {
+    return supabaseCache;
+  }
+
   const seed = normalizeDb(createSeedDatabase());
   supabaseCache = seed;
   supabaseHydrated = true;
   await saveStateToSupabase(seed).catch(() => undefined);
   return seed;
 }
+
+export const readDbAsync = hydrateDbFromSupabase;
 
 export function readDb(): DatabaseSchema {
   if (memoryOverride) {

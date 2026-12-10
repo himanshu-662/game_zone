@@ -3,14 +3,14 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb, readDb } from '@/lib/db/store';
+import { mutateDbAsync, readDbAsync } from '@/lib/db/store';
 import { recordAuditLog, requireRole } from '@/lib/services/tenant';
 
 export async function GET() {
   try {
     const session = await getSession();
     requireRole(session, ['super_admin']);
-    const db = readDb();
+    const db = await readDbAsync();
     return NextResponse.json({
       refundRequests: db.refundRequests.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
       transactions: db.transactions.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
@@ -32,7 +32,7 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const { refundId, status } = reviewRefundSchema.parse(body);
 
-    const updated = mutateDb((db) => {
+    const updated = await mutateDbAsync((db) => {
       const ref = db.refundRequests.find((r) => r.id === refundId);
       if (!ref) return null;
 

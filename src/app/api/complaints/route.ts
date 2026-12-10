@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb, readDb } from '@/lib/db/store';
+import { mutateDbAsync, readDbAsync } from '@/lib/db/store';
 import { requireRole } from '@/lib/services/tenant';
 import type { Complaint } from '@/lib/types';
 
@@ -18,7 +18,7 @@ export async function GET() {
   try {
     const session = await getSession();
     const user = requireRole(session, ['customer', 'admin', 'super_admin']);
-    const db = readDb();
+    const db = await readDbAsync();
 
     const complaints =
       user.role === 'customer'
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = createComplaintSchema.parse(body);
 
-    const complaint = mutateDb((db) => {
+    const complaint = await mutateDbAsync((db) => {
       const now = new Date().toISOString();
       const created: Complaint = {
         id: `cmp-${randomUUID().slice(0, 8)}`,

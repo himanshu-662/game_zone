@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { requireRole } from '@/lib/services/tenant';
 
 const updateZoneAdminSchema = z.object({
@@ -23,7 +23,7 @@ export async function PATCH(
     const body = await request.json();
     const parsed = updateZoneAdminSchema.parse(body);
 
-    const updated = mutateDb((db) => {
+    const updated = await mutateDbAsync((db) => {
       const zone = db.gamingZones.find((z) => z.id === id);
       if (!zone) return null;
 

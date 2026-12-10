@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb, readDb } from '@/lib/db/store';
+import { mutateDbAsync, readDbAsync } from '@/lib/db/store';
 import { extendBookingInDb, verifyQrAndStartSessionInDb } from '@/lib/services/booking';
 import {
   AuthorizationError,
@@ -17,7 +17,7 @@ export async function GET() {
   try {
     const session = await getSession();
     const user = requireRole(session, ['admin', 'super_admin']);
-    const db = readDb();
+    const db = await readDbAsync();
 
     const profile = db.profiles.find((p) => p.id === user.userId);
     const zone =
@@ -137,7 +137,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = opsActionSchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       requireZoneAccess(db, user, parsed.zoneId);
 
       if (parsed.action === 'verify_qr') {

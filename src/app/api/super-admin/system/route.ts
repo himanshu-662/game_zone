@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb, readDb } from '@/lib/db/store';
+import { mutateDbAsync, readDbAsync } from '@/lib/db/store';
 import { recordAuditLog, requireRole } from '@/lib/services/tenant';
 
 export async function GET(request: Request) {
@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const session = await getSession();
     const superAdmin = requireRole(session, ['super_admin']);
     const { searchParams } = new URL(request.url);
-    const db = readDb();
+    const db = await readDbAsync();
 
     if (searchParams.get('export') === 'backup') {
       const safeBackup = {
@@ -74,7 +74,7 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const parsed = systemUpdateSchema.parse(body);
 
-    const updated = mutateDb((db) => {
+    const updated = await mutateDbAsync((db) => {
       const s = db.platformSettings;
       if (parsed.holdTtlMinutes !== undefined) s.holdTtlMinutes = parsed.holdTtlMinutes;
       if (parsed.maxAdvanceDays !== undefined) s.maxAdvanceDays = parsed.maxAdvanceDays;

@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import type { TournamentRegistration } from '@/lib/types';
 
 const registerTournamentSchema = z.object({
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = registerTournamentSchema.parse(body);
 
-    const registration = mutateDb((db) => {
+    const registration = await mutateDbAsync((db) => {
       const tournament = db.tournaments.find((t) => t.id === parsed.tournamentId);
       if (!tournament) {
         throw new Error('NOT_FOUND');

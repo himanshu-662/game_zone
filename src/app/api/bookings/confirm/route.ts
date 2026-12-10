@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { confirmBookingPaymentInDb } from '@/lib/services/booking';
 
 const confirmSchema = z.object({
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = confirmSchema.parse(body);
 
-    const result = mutateDb((db) =>
+    const result = await mutateDbAsync((db) =>
       confirmBookingPaymentInDb(
         db,
         parsed.bookingId,

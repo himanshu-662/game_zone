@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { readDb } from '@/lib/db/store';
+import { readDbAsync } from '@/lib/db/store';
 
 export async function GET() {
-  const db = readDb();
+  const db = await readDbAsync();
   const approvedZones = db.gamingZones
     .filter((z) => z.status === 'approved')
     .map((z) => ({

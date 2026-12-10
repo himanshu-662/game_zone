@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { recordAuditLog, requireRole } from '@/lib/services/tenant';
 import { createZoneSchema, type GamingZone } from '@/lib/types';
 
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = createZoneSchema.parse(body);
 
-    const created = mutateDb((db) => {
+    const created = await mutateDbAsync((db) => {
       if (db.gamingZones.some((z) => z.slug === parsed.slug)) {
         return { error: 'Branch slug already exists.', status: 409 as const };
       }
@@ -72,7 +72,7 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const { zoneId, openTime, closeTime } = patchHoursSchema.parse(body);
 
-    const zone = mutateDb((db) => {
+    const zone = await mutateDbAsync((db) => {
       const target = db.gamingZones.find((z) => z.id === zoneId);
       if (!target) return null;
       target.openTime = openTime;

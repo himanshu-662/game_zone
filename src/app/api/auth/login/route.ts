@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-utils';
 import { verifyPassword } from '@/lib/auth/crypto';
 import { createSessionCookie } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { recordAuditLog } from '@/lib/services/tenant';
 import { loginSchema } from '@/lib/types';
 
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     const { email, password, deviceId } = loginSchema.parse(body);
     const normalizedEmail = email.trim().toLowerCase();
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       const user = db.profiles.find((p) => p.email.toLowerCase() === normalizedEmail);
       if (!user || !verifyPassword(password, user.passwordHash)) {
         return { error: 'Invalid email or password.', status: 401 as const };

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { readDb } from '@/lib/db/store';
+import { readDbAsync } from '@/lib/db/store';
 import { requireRole } from '@/lib/services/tenant';
 
 export async function GET() {
@@ -9,7 +9,7 @@ export async function GET() {
     const session = await getSession();
     requireRole(session, ['super_admin']);
 
-    const db = readDb();
+    const db = await readDbAsync();
     const zones = db.gamingZones.map((zone) => {
       const owner = db.profiles.find((p) => p.id === zone.ownerId);
       const zoneBookings = db.bookings.filter((b) => b.zoneId === zone.id);

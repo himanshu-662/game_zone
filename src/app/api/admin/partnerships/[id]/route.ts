@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { AuthorizationError, requireRole } from '@/lib/services/tenant';
 
 const reviewSchema = z.object({
@@ -21,7 +21,7 @@ export async function PATCH(
     const body = await request.json();
     const { status } = reviewSchema.parse(body);
 
-    const updated = mutateDb((db) => {
+    const updated = await mutateDbAsync((db) => {
       const app = db.partnershipApplications.find((a) => a.id === id);
       if (!app) return null;
 

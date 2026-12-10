@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { CheckCircle2 } from 'lucide-react';
 import { Footer } from '@/components/marketing/Footer';
-import { readDb } from '@/lib/db/store';
+import { readDbAsync } from '@/lib/db/store';
 
 export const instant = false;
 
 export default async function PricingPage() {
   await connection();
-  const db = readDb();
+  const db = await readDbAsync();
   const { subscriptionPlans, platformSettings } = db;
 
   return (

@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { assertPremiumZone, requireRole, requireZoneAccess } from '@/lib/services/tenant';
 import type { PartnershipApplication, PromoOffer } from '@/lib/types';
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = partnershipActionSchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       const zone = requireZoneAccess(db, user, parsed.zoneId);
       assertPremiumZone(zone, 'Partnership & Promotional Management');
 

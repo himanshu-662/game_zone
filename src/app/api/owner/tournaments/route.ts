@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { requireRole, requireZoneAccess } from '@/lib/services/tenant';
 import type { Tournament } from '@/lib/types';
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = createTournamentSchema.parse(body);
 
-    const tournament = mutateDb((db) => {
+    const tournament = await mutateDbAsync((db) => {
       requireZoneAccess(db, user, parsed.zoneId);
       const created: Tournament = {
         id: `tour-${randomUUID().slice(0, 8)}`,

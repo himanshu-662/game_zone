@@ -2,7 +2,7 @@ import { createHmac, randomUUID, timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
-import { mutateDb, releaseExpiredHolds } from '@/lib/db/store';
+import { mutateDbAsync, releaseExpiredHolds } from '@/lib/db/store';
 import { confirmBookingPaymentInDb, hasOverlappingBooking } from '@/lib/services/booking';
 
 const webhookSchema = z.object({
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
     const parsed = webhookSchema.parse(JSON.parse(rawBody));
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       db.processedWebhookIds ??= [];
       // Idempotency guard: ignore duplicate webhook deliveries
       if (db.processedWebhookIds.includes(parsed.eventId)) {

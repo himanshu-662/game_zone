@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import {
   cancelAndRequestRefundInDb,
   extendBookingInDb,
@@ -36,7 +36,7 @@ export async function POST(
     const body = await request.json();
     const parsed = actionSchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       const existing = db.bookings.find((b) => b.id === id);
       if (!existing) {
         throw new AuthorizationError('Booking not found.', 404);

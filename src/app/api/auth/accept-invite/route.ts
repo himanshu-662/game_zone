@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError } from '@/lib/api-utils';
 import { hashPassword } from '@/lib/auth/crypto';
 import { createSessionCookie } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { recordAuditLog } from '@/lib/services/tenant';
 import { acceptAdminInviteSchema, type Profile } from '@/lib/types';
 
@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { token, password, phone } = acceptAdminInviteSchema.parse(body);
 
-    const result = mutateDb((db) => {
+    const result = await mutateDbAsync((db) => {
       const invite = db.adminInvitations.find((i) => i.token === token.trim());
       if (!invite || invite.acceptedAt) {
         return { error: 'Invalid or already accepted invitation token.', status: 400 as const };

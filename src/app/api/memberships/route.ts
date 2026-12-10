@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { handleApiError } from '@/lib/api-utils';
 import { getSession } from '@/lib/auth/session';
-import { mutateDb } from '@/lib/db/store';
+import { mutateDbAsync } from '@/lib/db/store';
 import { AuthorizationError, requireRole } from '@/lib/services/tenant';
 import type { Membership } from '@/lib/types';
 
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = createMembershipSchema.parse(body);
 
-    const membership = mutateDb((db) => {
+    const membership = await mutateDbAsync((db) => {
       const zone = db.gamingZones.find((z) => z.id === parsed.zoneId);
       if (!zone) {
         throw new AuthorizationError('Gaming zone not found.', 404);
