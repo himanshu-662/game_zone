@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import type { DatabaseSchema } from '@/lib/types';
 import { createSeedDatabase } from './seed';
@@ -8,6 +9,10 @@ let memoryOverride: DatabaseSchema | null = null;
 
 function getDbFilePath(): string {
   if (customDbPath) return customDbPath;
+  if (process.env.GAMESLOT_DB_PATH) return process.env.GAMESLOT_DB_PATH;
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), 'gameslot-db.json');
+  }
   return path.join(process.cwd(), '.data', 'gameslot-db.json');
 }
 
@@ -90,17 +95,22 @@ export function readDb(): DatabaseSchema {
   }
 
   const filePath = getDbFilePath();
-  if (!fs.existsSync(filePath)) {
-    const dir = path.dirname(filePath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
+  if (!fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
     const seed = normalizeDb(createSeedDatabase());
-    fs.writeFileSync(filePath, JSON.stringify(seed, null, 2), 'utf-8');
+    try {
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+        fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
+      }
+      fs.writeFileSync(/*turbopackIgnore: true*/ filePath, JSON.stringify(seed, null, 2), 'utf-8');
+    } catch {
+      // Read-only filesystem fallback: keep seeded state in memory
+      memoryOverride = seed;
+    }
     return seed;
   }
 
-  const raw = fs.readFileSync(filePath, 'utf-8');
+  const raw = fs.readFileSync(/*turbopackIgnore: true*/ filePath, 'utf-8');
   const parsed = normalizeDb(JSON.parse(raw) as DatabaseSchema);
   if (releaseExpiredHolds(parsed)) {
     writeDb(parsed);
@@ -115,13 +125,17 @@ export function writeDb(data: DatabaseSchema): void {
   }
 
   const filePath = getDbFilePath();
-  const dir = path.dirname(filePath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  try {
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(/*turbopackIgnore: true*/ dir)) {
+      fs.mkdirSync(/*turbopackIgnore: true*/ dir, { recursive: true });
+    }
+    const tmpPath = `${filePath}.tmp`;
+    fs.writeFileSync(/*turbopackIgnore: true*/ tmpPath, JSON.stringify(data, null, 2), 'utf-8');
+    fs.renameSync(/*turbopackIgnore: true*/ tmpPath, filePath);
+  } catch {
+    memoryOverride = data;
   }
-  const tmpPath = `${filePath}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
-  fs.renameSync(tmpPath, filePath);
 }
 
 export function mutateDb<T>(fn: (db: DatabaseSchema) => T): T {
