@@ -254,10 +254,10 @@ export function HeroExperience({
         ref={heroRef}
         onMouseEnter={() => setCarouselPaused(true)}
         onMouseLeave={() => setCarouselPaused(false)}
-        className="relative -mt-16 pt-20 flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden border-b border-white/[0.06]"
+        className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden border-b border-white/[0.06] pt-6"
       >
-        {/* Full-Screen Animated Backdrop */}
-        <motion.div style={{ y: canvasY }} className="absolute inset-0 h-full w-full">
+        {/* Full-Screen Animated Backdrop (positioned below navbar so brand name stays crisp) */}
+        <motion.div style={{ y: canvasY }} className="absolute inset-x-0 bottom-0 top-4 overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSlide.id}
@@ -279,7 +279,7 @@ export function HeroExperience({
 
         {/* Netflix-Style Directional Scrims */}
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#050507] from-10% via-[#050507]/75 via-45% to-transparent" />
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#050507] from-5% via-[#050507]/45 via-30% to-[#050507]/50" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#050507] from-5% via-[#050507]/45 via-30% to-[#050507]/80" />
 
         {/* Subtle Ambient Accent Glow */}
         <div
