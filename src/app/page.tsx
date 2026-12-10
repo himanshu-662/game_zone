@@ -47,10 +47,10 @@ export default async function HomePage() {
     'ea sports fc 25': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg',
     valorant: '/Hero_section/valoravt.png',
     'beat saber': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620980/header.jpg',
-    'tekken 8': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg',
-    'counter-strike 2': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg',
+    'tekken 8': '/Hero_section/Tekken8.png',
+    'counter-strike 2': '/Hero_section/Counter-Strike_2.png',
     'half-life: alyx': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/546560/header.jpg',
-    'f1 24': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2488620/header.jpg',
+    'f1 24': '/Hero_section/F1_24.png',
     'apex legends': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg',
     'black myth: wukong': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg',
   };
