@@ -256,45 +256,74 @@ export function HeroExperience({
         onMouseLeave={() => setCarouselPaused(false)}
         className="relative flex w-full flex-col justify-between overflow-hidden border-b border-white/[0.06] pt-4 pb-6 sm:min-h-[calc(100dvh-4rem)] sm:pt-6 sm:pb-0"
       >
-        {/* Single Responsive Animated Backdrop (16:10 stage on mobile, full-screen Netflix billboard on sm+) */}
-        <motion.div
-          style={{ y: canvasY }}
-          className="relative z-10 mx-4 aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0a0f] shadow-[0_16px_48px_rgba(0,0,0,0.6)] sm:mx-0 sm:aspect-auto sm:rounded-none sm:border-0 sm:shadow-none sm:absolute sm:inset-x-0 sm:bottom-0 sm:top-4"
-        >
+        {/* Desktop/Tablet Full-Screen Animated Backdrop */}
+        <motion.div style={{ y: canvasY }} className="hidden sm:block absolute inset-x-0 bottom-0 top-4 overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSlide.id}
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 1.05 }}
               animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
               className="absolute inset-0 h-full w-full"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activeSlide.imageUrl}
-                alt={`${activeSlide.title} showcase`}
+                alt={`${activeSlide.title} full-screen backdrop`}
                 className={`h-full w-full object-cover ${activeSlide.imagePosition}`}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/75 via-transparent to-[#050507]/25 sm:hidden" />
             </motion.div>
           </AnimatePresence>
-
-          {/* Mobile Top Badges */}
-          <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2 sm:hidden">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 text-[10px] font-medium text-[#f5f5f7] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeSlide.accent }} />
-              {activeSlide.badge}
-            </span>
-            <span className="rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 font-mono text-[10px] text-[#a5b4fc] backdrop-blur-md">
-              {activeSlide.platform}
-            </span>
-          </div>
         </motion.div>
 
         {/* Desktop Netflix-Style Directional Scrims */}
         <div className="pointer-events-none hidden sm:block absolute inset-0 z-10 bg-gradient-to-r from-[#050507] from-10% via-[#050507]/75 via-45% to-transparent" />
         <div className="pointer-events-none hidden sm:block absolute inset-0 z-10 bg-gradient-to-t from-[#050507] from-5% via-[#050507]/45 via-30% to-[#050507]/80" />
+
+        {/* Mobile Dedicated 16:10 Carousel Stage (uncropped & vivid on phones) */}
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:hidden">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0a0f] shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.id}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
+                animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+                className="absolute inset-0 h-full w-full"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activeSlide.imageUrl}
+                  alt={`${activeSlide.title} showcase`}
+                  className={`h-full w-full object-cover ${activeSlide.imagePosition}`}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/85 via-transparent to-[#050507]/30" />
+              </motion.div>
+            </AnimatePresence>
+            <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 text-[10px] font-medium text-[#f5f5f7] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeSlide.accent }} />
+                {activeSlide.badge}
+              </span>
+              <span className="rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 font-mono text-[10px] text-[#a5b4fc] backdrop-blur-md">
+                {activeSlide.platform}
+              </span>
+            </div>
+            <div className="absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between gap-2">
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
+                  Now Featured
+                </div>
+                <div className="text-base font-semibold text-[#f5f5f7]">{activeSlide.title}</div>
+              </div>
+              <span className="rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 font-mono text-[10px] text-[#f5f5f7] backdrop-blur-md">
+                {String(carouselIdx + 1).padStart(2, '0')}/{String(HERO_CAROUSEL_GAMES.length).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
+        </div>
 
         {/* Subtle Ambient Accent Glow */}
         <div
