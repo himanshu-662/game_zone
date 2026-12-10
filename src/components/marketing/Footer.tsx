@@ -1,14 +1,12 @@
 import Link from 'next/link';
+import { BrandLogo } from '../BrandLogo';
 
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.06] bg-[#050507] py-14 text-xs text-[#8e8e98]">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-semibold tracking-[0.14em] text-[#f5f5f7]">
-            <span className="h-2 w-2 rounded-full bg-[#5e6ad2]" />
-            GAMEZONE
-          </div>
+          <BrandLogo size={22} />
           <p className="max-w-xs leading-relaxed">
             Multi-tenant slot reservation, QR check-in, live session telemetry, and operations
             software built for gaming lounges, PC cafés, and VR arenas.

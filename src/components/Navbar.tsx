@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Crown, LogOut, Menu, Shield, User, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface NavUser {
   id: string;
@@ -41,9 +42,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-[0.14em] text-[#f5f5f7]">
-          <span className="h-2 w-2 rounded-full bg-[#5e6ad2]" />
-          GAMEZONE
+        <Link href="/" className="flex items-center hover:opacity-90 transition-opacity">
+          <BrandLogo size={24} />
         </Link>
 
         <nav className="hidden items-center gap-6 text-xs font-medium text-[#8e8e98] lg:flex">

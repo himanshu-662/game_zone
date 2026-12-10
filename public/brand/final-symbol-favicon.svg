@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>GameZone</title><g transform="translate(-43.01 -43.01) scale(1.336)" fill="none">
+  
+  <path
+    fill="#F5F5F7"
+    d="M36 40 H220 L176 86 H82 L36 40 Z M158 94 H220 L98 216 H36 L158 94 Z M112 170 H220 L176 216 H68 L112 170 Z"
+  />
+  <polygon
+    fill="#5E6AD2"
+    points="36,100 84.5,128 36,156"
+  />
+</g></svg>

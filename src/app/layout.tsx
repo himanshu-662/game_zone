@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   title: 'GameZone — Multi-Branch Gaming Slot Booking & Management Platform',
   description:
     'Real-time gaming station booking, UPI/PhonePe/GPay checkout, QR passes, live session countdowns, and multi-role administration.',
+  manifest: '/brand/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/brand/favicon.ico' },
+      { url: '/brand/favicon.svg', type: 'image/svg+xml' },
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
