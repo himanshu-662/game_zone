@@ -3,9 +3,16 @@ import os from 'os';
 import path from 'path';
 import type { DatabaseSchema } from '@/lib/types';
 import { createSeedDatabase } from './seed';
+import {
+  fetchStateFromSupabase,
+  isSupabaseConfigured,
+  saveStateToSupabase,
+} from './supabase';
 
 let customDbPath: string | null = null;
 let memoryOverride: DatabaseSchema | null = null;
+let supabaseCache: DatabaseSchema | null = null;
+let supabaseHydrated = false;
 
 function getDbFilePath(): string {
   if (customDbPath) return customDbPath;
@@ -86,12 +93,57 @@ export function useInMemoryDbForTests(seed?: DatabaseSchema): void {
 export function clearInMemoryDbForTests(): void {
   memoryOverride = null;
   customDbPath = null;
+  supabaseCache = null;
+  supabaseHydrated = false;
+}
+
+/**
+ * Hydrates in-memory cache from Supabase PostgreSQL when configured.
+ * Safe no-op in tests or local JSON mode.
+ */
+export async function hydrateDbFromSupabase(): Promise<DatabaseSchema> {
+  if (memoryOverride) {
+    releaseExpiredHolds(memoryOverride);
+    return memoryOverride;
+  }
+  if (!isSupabaseConfigured()) {
+    return readDb();
+  }
+  if (supabaseHydrated && supabaseCache) {
+    if (releaseExpiredHolds(supabaseCache)) {
+      await saveStateToSupabase(supabaseCache).catch(() => undefined);
+    }
+    return supabaseCache;
+  }
+
+  const remote = await fetchStateFromSupabase().catch(() => null);
+  if (remote) {
+    supabaseCache = normalizeDb(remote);
+    if (releaseExpiredHolds(supabaseCache)) {
+      await saveStateToSupabase(supabaseCache).catch(() => undefined);
+    }
+    supabaseHydrated = true;
+    return supabaseCache;
+  }
+
+  const seed = normalizeDb(createSeedDatabase());
+  supabaseCache = seed;
+  supabaseHydrated = true;
+  await saveStateToSupabase(seed).catch(() => undefined);
+  return seed;
 }
 
 export function readDb(): DatabaseSchema {
   if (memoryOverride) {
     releaseExpiredHolds(memoryOverride);
     return memoryOverride;
+  }
+
+  if (isSupabaseConfigured() && supabaseCache) {
+    if (releaseExpiredHolds(supabaseCache)) {
+      void saveStateToSupabase(supabaseCache).catch(() => undefined);
+    }
+    return supabaseCache;
   }
 
   const filePath = getDbFilePath();
@@ -124,6 +176,13 @@ export function writeDb(data: DatabaseSchema): void {
     return;
   }
 
+  if (isSupabaseConfigured()) {
+    supabaseCache = data;
+    supabaseHydrated = true;
+    void saveStateToSupabase(data).catch(() => undefined);
+    return;
+  }
+
   const filePath = getDbFilePath();
   try {
     const dir = path.dirname(filePath);
@@ -142,5 +201,18 @@ export function mutateDb<T>(fn: (db: DatabaseSchema) => T): T {
   const db = readDb();
   const result = fn(db);
   writeDb(db);
+  return result;
+}
+
+export async function mutateDbAsync<T>(fn: (db: DatabaseSchema) => T): Promise<T> {
+  const db = await hydrateDbFromSupabase();
+  const result = fn(db);
+  if (!memoryOverride && isSupabaseConfigured()) {
+    supabaseCache = db;
+    supabaseHydrated = true;
+    await saveStateToSupabase(db);
+  } else {
+    writeDb(db);
+  }
   return result;
 }

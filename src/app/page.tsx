@@ -5,13 +5,13 @@ import {
   type ShowcaseZone,
   type TrendingGameItem,
 } from '@/components/HeroExperience';
-import { readDb } from '@/lib/db/store';
+import { hydrateDbFromSupabase } from '@/lib/db/store';
 
 export const instant = false;
 
 export default async function HomePage() {
   await connection();
-  const db = readDb();
+  const db = await hydrateDbFromSupabase();
 
   const approvedZones: ShowcaseZone[] = db.gamingZones
     .filter((z) => z.status === 'approved')
