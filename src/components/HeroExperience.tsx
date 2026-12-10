@@ -456,7 +456,43 @@ export function HeroExperience({
             </div>
           </div>
 
-          <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 sm:grid sm:grid-cols-6 sm:overflow-visible sm:pb-0">
+          {/* Compact 6-Tab Pill Bar on Mobile */}
+          <div className="grid grid-cols-6 gap-1.5 sm:hidden">
+            {HERO_CAROUSEL_GAMES.map((game, idx) => {
+              const isActive = idx === carouselIdx;
+              const shortLabel =
+                game.title === 'Grand Theft Auto VI'
+                  ? 'GTA VI'
+                  : game.title === 'Counter-Strike 2'
+                    ? 'CS2'
+                    : game.title;
+              return (
+                <button
+                  key={`${game.id}-mobile`}
+                  type="button"
+                  onClick={() => setCarouselIdx(idx)}
+                  className={`flex flex-col items-center justify-center rounded-xl border px-1 py-2 text-center transition ${
+                    isActive
+                      ? 'border-white/50 bg-white/[0.1] text-[#f5f5f7]'
+                      : 'border-white/10 bg-[#050507]/70 text-[#8e8e98]'
+                  }`}
+                >
+                  <span className="w-full truncate text-[10px] font-medium leading-none">
+                    {shortLabel}
+                  </span>
+                  <span
+                    className={`mt-1.5 h-0.5 w-5 rounded-full transition-opacity ${
+                      isActive ? 'opacity-100' : 'opacity-20'
+                    }`}
+                    style={{ backgroundColor: isActive ? game.accent : '#ffffff' }}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Thumbnail Strip on Tablet/Desktop */}
+          <div className="hidden sm:grid sm:grid-cols-6 gap-2.5">
             {HERO_CAROUSEL_GAMES.map((game, idx) => {
               const isActive = idx === carouselIdx;
               return (
@@ -464,7 +500,7 @@ export function HeroExperience({
                   key={game.id}
                   type="button"
                   onClick={() => setCarouselIdx(idx)}
-                  className={`group relative min-w-[116px] shrink-0 snap-start sm:min-w-0 overflow-hidden rounded-xl border p-1.5 text-left backdrop-blur-md transition ${
+                  className={`group relative overflow-hidden rounded-xl border p-1.5 text-left backdrop-blur-md transition ${
                     isActive
                       ? 'border-white/60 bg-[#050507]/90 shadow-lg'
                       : 'border-white/10 bg-[#050507]/60 opacity-70 hover:opacity-100'
