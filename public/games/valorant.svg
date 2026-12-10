@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="vg1" cx="72%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#ff4655" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#5e6ad2" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="vg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d111d"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="vbeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff4655" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff4655" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#vg2)"/>
+  <rect width="1200" height="675" fill="url(#vg1)"/>
+  <polygon points="0,675 340,210 490,210 210,675" fill="#121626" opacity="0.9"/>
+  <polygon points="620,675 840,140 1200,140 1200,675" fill="#0b0e18" opacity="0.92"/>
+  <polygon points="520,0 590,0 440,675 380,675" fill="url(#vbeam)" opacity="0.45"/>
+  <polygon points="730,180 960,180 860,410 630,410" stroke="#ff4655" stroke-opacity="0.28" stroke-width="2" fill="#ff4655" fill-opacity="0.04"/>
+  <path d="M120 520 L480 280 L610 340 L260 620 Z" fill="#181d30" opacity="0.85"/>
+  <circle cx="845" cy="240" r="110" stroke="#a5b4fc" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="845" cy="240" r="64" stroke="#ff4655" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="0" y1="540" x2="1200" y2="410" stroke="#5e6ad2" stroke-opacity="0.22" stroke-width="1.5"/>
+</svg>

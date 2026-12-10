@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="ax1" cx="62%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#5e6ad2" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="citadel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#050507"/>
+  <rect width="1200" height="675" fill="url(#ax1)"/>
+  <polygon points="700,30 780,30 825,675 655,675" fill="url(#citadel)" opacity="0.95"/>
+  <line x1="740" y1="45" x2="740" y2="675" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
+  <polygon points="0,480 260,360 440,440 440,675 0,675" fill="#090b12"/>
+  <polygon points="880,410 1200,310 1200,675 880,675" fill="#080a10"/>
+  <circle cx="740" cy="190" r="150" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="380" cy="260" r="4" fill="#a5b4fc" opacity="0.6"/>
+  <circle cx="490" cy="210" r="3" fill="#38bdf8" opacity="0.5"/>
+  <circle cx="910" cy="180" r="3.5" fill="#a5b4fc" opacity="0.5"/>
+</svg>

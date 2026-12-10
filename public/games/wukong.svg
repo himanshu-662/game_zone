@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="wk1" cx="55%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#78350f" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#050507"/>
+  <rect width="1200" height="675" fill="url(#wk1)"/>
+  <path d="M0 530 Q260 360 520 460 T1200 410 L1200 675 L0 675 Z" fill="#0a090d"/>
+  <path d="M180 560 L480 290 L790 560 Z" fill="#0e0c12" opacity="0.92"/>
+  <polygon points="560,190 760,190 725,245 595,245" fill="#17141d" stroke="#f59e0b" stroke-opacity="0.25"/>
+  <polygon points="590,245 730,245 705,340 615,340" fill="#121017"/>
+  <circle cx="660" cy="270" r="145" stroke="#f59e0b" stroke-opacity="0.2" stroke-width="1.5"/>
+  <circle cx="420" cy="320" r="3" fill="#fbbf24" opacity="0.8"/>
+  <circle cx="510" cy="240" r="2.5" fill="#fbbf24" opacity="0.7"/>
+  <circle cx="790" cy="290" r="3" fill="#f59e0b" opacity="0.75"/>
+  <circle cx="860" cy="360" r="2" fill="#fde68a" opacity="0.6"/>
+</svg>

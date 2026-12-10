@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="bs1" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#5e6ad2" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#e11d48" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="saberBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#5e6ad2" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="saberRed" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#050507"/>
+  <rect width="1200" height="675" fill="url(#bs1)"/>
+  <g stroke="#5e6ad2" stroke-opacity="0.16" stroke-width="1.2">
+    <line x1="600" y1="310" x2="0" y2="675"/>
+    <line x1="600" y1="310" x2="1200" y2="675"/>
+    <line x1="600" y1="310" x2="180" y2="0"/>
+    <line x1="600" y1="310" x2="1020" y2="0"/>
+    <rect x="340" y="150" width="520" height="320" rx="8"/>
+    <rect x="440" y="210" width="320" height="200" rx="6"/>
+  </g>
+  <rect x="355" y="295" width="96" height="96" rx="14" transform="rotate(-12 355 295)" fill="#0c1328" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.7"/>
+  <rect x="745" y="260" width="96" height="96" rx="14" transform="rotate(14 745 260)" fill="#220a16" stroke="#fb7185" stroke-width="3" stroke-opacity="0.7"/>
+  <path d="M180 560 L540 240" stroke="url(#saberBlue)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1020 560 L660 220" stroke="url(#saberRed)" stroke-width="10" stroke-linecap="round"/>
+</svg>
