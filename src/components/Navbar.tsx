@@ -40,7 +40,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-[0.14em] text-[#f5f5f7]">
           <span className="h-2 w-2 rounded-full bg-[#5e6ad2]" />
           GAMEZONE
@@ -115,15 +115,27 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/[0.06] bg-[#050507] px-6 py-4 lg:hidden">
-          <div className="flex flex-col gap-3 text-sm text-[#8e8e98]">
-            <Link href="/" onClick={() => setMobileOpen(false)}>Home</Link>
-            <Link href="/features" onClick={() => setMobileOpen(false)}>Features</Link>
-            <Link href="/solutions" onClick={() => setMobileOpen(false)}>Solutions</Link>
-            <Link href="/pricing" onClick={() => setMobileOpen(false)}>Pricing</Link>
-            <Link href="/about" onClick={() => setMobileOpen(false)}>About</Link>
-            <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact</Link>
-            <Link href="/faq" onClick={() => setMobileOpen(false)}>FAQ</Link>
+        <div className="border-t border-white/[0.08] bg-[#07070b] px-4 py-4 lg:hidden">
+          <div className="grid grid-cols-2 gap-2 text-sm text-[#c7c7d1]">
+            {[
+              ['/', 'Home'],
+              ['/features', 'Features'],
+              ['/solutions', 'Solutions'],
+              ['/pricing', 'Pricing'],
+              ['/about', 'About'],
+              ['/contact', 'Contact'],
+              ['/faq', 'FAQ'],
+              ...(user ? [['/account', 'My Account']] : [['/login', 'Sign In']]),
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[44px] items-center rounded-2xl border border-white/[0.08] bg-[#050507] px-3.5 py-2 text-xs font-medium text-[#f5f5f7] active:scale-[0.98]"
+              >
+                {label}
+              </Link>
+            ))}
           </div>
         </div>
       )}

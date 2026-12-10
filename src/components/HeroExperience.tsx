@@ -288,7 +288,7 @@ export function HeroExperience({
         />
 
         {/* Center-Left Editorial Headline & Active Game Spotlight */}
-        <div className="relative z-20 mx-auto my-auto w-full max-w-7xl px-6 py-10">
+        <div className="relative z-20 mx-auto my-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
           <motion.div style={{ opacity: textOpacity }} className="max-w-xl">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -365,7 +365,7 @@ export function HeroExperience({
         </div>
 
         {/* Bottom Netflix-Style Billboard Selector Rail */}
-        <div className="relative z-20 mx-auto w-full max-w-7xl px-6 pb-7 space-y-3">
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 sm:pb-7 space-y-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs font-mono text-[#c7c7d1]">
               <span className="text-[#f5f5f7] font-semibold">
@@ -412,7 +412,7 @@ export function HeroExperience({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+          <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 sm:grid sm:grid-cols-6 sm:overflow-visible sm:pb-0">
             {HERO_CAROUSEL_GAMES.map((game, idx) => {
               const isActive = idx === carouselIdx;
               return (
@@ -420,7 +420,7 @@ export function HeroExperience({
                   key={game.id}
                   type="button"
                   onClick={() => setCarouselIdx(idx)}
-                  className={`group relative overflow-hidden rounded-xl border p-1.5 text-left backdrop-blur-md transition ${
+                  className={`group relative min-w-[116px] shrink-0 snap-start sm:min-w-0 overflow-hidden rounded-xl border p-1.5 text-left backdrop-blur-md transition ${
                     isActive
                       ? 'border-white/60 bg-[#050507]/90 shadow-lg'
                       : 'border-white/10 bg-[#050507]/60 opacity-70 hover:opacity-100'
@@ -455,12 +455,12 @@ export function HeroExperience({
 
       {/* 1B. MARKETING, ANNOUNCEMENTS & TRENDING GAMES */}
       <section id="trending" className="border-t border-white/[0.06] bg-[#07070b]">
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 space-y-14">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-24 space-y-12 sm:space-y-14">
           {/* Live Announcements & Marketing Spotlight */}
           {announcements.length > 0 && (() => {
             const activeAnnouncement = announcements[activeAnnouncementIdx] ?? announcements[0];
             return (
-              <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#050507] p-6 sm:p-8">
+              <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#050507] p-5 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#5e6ad2]/40 bg-[#5e6ad2]/15 text-[#a5b4fc]">
@@ -475,13 +475,13 @@ export function HeroExperience({
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
                     {announcements.map((item, idx) => (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => setActiveAnnouncementIdx(idx)}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                        className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition ${
                           idx === activeAnnouncementIdx
                             ? 'bg-[#f5f5f7] text-[#050507]'
                             : 'border border-white/10 bg-[#050507] text-[#8e8e98] hover:text-[#f5f5f7]'
@@ -548,7 +548,7 @@ export function HeroExperience({
                   Jump into the most-booked titles across live arenas.
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
                 {(
                   [
                     ['all', 'All Titles'],
@@ -561,7 +561,7 @@ export function HeroExperience({
                     key={key}
                     type="button"
                     onClick={() => setGamePlatformFilter(key)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
                       gamePlatformFilter === key
                         ? 'bg-[#f5f5f7] text-[#050507]'
                         : 'border border-white/10 bg-white/[0.02] text-[#8e8e98] hover:text-[#f5f5f7]'

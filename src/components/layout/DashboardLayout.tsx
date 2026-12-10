@@ -129,14 +129,14 @@ export function DashboardLayout({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0">
-        <div className="border-b border-white/[0.06] px-6 py-5">
+        <div className="border-b border-white/[0.06] px-4 py-4 sm:px-6 sm:py-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-[11px] text-[#8e8e98]">
                 <button
                   type="button"
                   onClick={() => setMobileOpen(true)}
-                  className="md:hidden rounded-lg border border-white/10 p-1.5 text-[#f5f5f7]"
+                  className="md:hidden rounded-lg border border-white/10 p-2 text-[#f5f5f7]"
                   aria-label="Open menu"
                 >
                   <Menu className="h-4 w-4" />
@@ -149,14 +149,38 @@ export function DashboardLayout({
                   </>
                 )}
               </div>
-              <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#f5f5f7]">{title}</h1>
+              <h1 className="mt-1.5 text-xl sm:text-2xl font-semibold tracking-tight text-[#f5f5f7]">{title}</h1>
               {subtitle && <p className="mt-0.5 text-xs text-[#8e8e98]">{subtitle}</p>}
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
           </div>
+
+          {/* Mobile Quick-Tab Pill Strip */}
+          <nav
+            aria-label="Dashboard quick sections"
+            className="mt-3 flex gap-1.5 overflow-x-auto pb-1 md:hidden"
+          >
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                    isActive
+                      ? 'bg-[#5e6ad2] text-white'
+                      : 'border border-white/10 bg-[#07070b] text-[#8e8e98]'
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
-        <div className="p-6 max-w-7xl">{children}</div>
+        <div className="p-4 sm:p-6 max-w-7xl">{children}</div>
       </div>
     </div>
   );

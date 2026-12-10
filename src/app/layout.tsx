@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 export const metadata: Metadata = {
   title: 'GameZone — Multi-Branch Gaming Slot Booking & Management Platform',
@@ -19,7 +20,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Suspense fallback={<div className="h-16 border-b border-white/[0.06] bg-[#050507]" />}>
           <Navbar />
         </Suspense>
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-20 md:pb-0">{children}</main>
+        <Suspense fallback={null}>
+          <MobileBottomNav />
+        </Suspense>
       </body>
     </html>
   );
