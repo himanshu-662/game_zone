@@ -254,10 +254,10 @@ export function HeroExperience({
         ref={heroRef}
         onMouseEnter={() => setCarouselPaused(true)}
         onMouseLeave={() => setCarouselPaused(false)}
-        className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden border-b border-white/[0.06] pt-6"
+        className="relative flex w-full flex-col justify-between overflow-hidden border-b border-white/[0.06] pt-4 pb-6 sm:min-h-[calc(100dvh-4rem)] sm:pt-6 sm:pb-0"
       >
-        {/* Full-Screen Animated Backdrop (positioned below navbar so brand name stays crisp) */}
-        <motion.div style={{ y: canvasY }} className="absolute inset-x-0 bottom-0 top-4 overflow-hidden">
+        {/* Desktop/Tablet Full-Screen Animated Backdrop */}
+        <motion.div style={{ y: canvasY }} className="hidden sm:block absolute inset-x-0 bottom-0 top-4 overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSlide.id}
@@ -277,9 +277,53 @@ export function HeroExperience({
           </AnimatePresence>
         </motion.div>
 
-        {/* Netflix-Style Directional Scrims */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#050507] from-10% via-[#050507]/75 via-45% to-transparent" />
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#050507] from-5% via-[#050507]/45 via-30% to-[#050507]/80" />
+        {/* Desktop Netflix-Style Directional Scrims */}
+        <div className="pointer-events-none hidden sm:block absolute inset-0 z-10 bg-gradient-to-r from-[#050507] from-10% via-[#050507]/75 via-45% to-transparent" />
+        <div className="pointer-events-none hidden sm:block absolute inset-0 z-10 bg-gradient-to-t from-[#050507] from-5% via-[#050507]/45 via-30% to-[#050507]/80" />
+
+        {/* Mobile Dedicated 16:10 Carousel Stage (uncropped & vivid on phones) */}
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:hidden">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0a0f] shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.id}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
+                animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+                className="absolute inset-0 h-full w-full"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activeSlide.imageUrl}
+                  alt={`${activeSlide.title} showcase`}
+                  className={`h-full w-full object-cover ${activeSlide.imagePosition}`}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/85 via-transparent to-[#050507]/30" />
+              </motion.div>
+            </AnimatePresence>
+            <div className="absolute left-3 right-3 top-3 z-10 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 text-[10px] font-medium text-[#f5f5f7] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: activeSlide.accent }} />
+                {activeSlide.badge}
+              </span>
+              <span className="rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 font-mono text-[10px] text-[#a5b4fc] backdrop-blur-md">
+                {activeSlide.platform}
+              </span>
+            </div>
+            <div className="absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between gap-2">
+              <div>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
+                  Now Featured
+                </div>
+                <div className="text-base font-semibold text-[#f5f5f7]">{activeSlide.title}</div>
+              </div>
+              <span className="rounded-full border border-white/15 bg-[#050507]/80 px-2.5 py-1 font-mono text-[10px] text-[#f5f5f7] backdrop-blur-md">
+                {String(carouselIdx + 1).padStart(2, '0')}/{String(HERO_CAROUSEL_GAMES.length).padStart(2, '0')}
+              </span>
+            </div>
+          </div>
+        </div>
 
         {/* Subtle Ambient Accent Glow */}
         <div
@@ -288,13 +332,13 @@ export function HeroExperience({
         />
 
         {/* Center-Left Editorial Headline & Active Game Spotlight */}
-        <div className="relative z-20 mx-auto my-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+        <div className="relative z-20 mx-auto my-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-10">
           <motion.div style={{ opacity: textOpacity }} className="max-w-xl">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-              className="mb-5 flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#c7c7d1]"
+              className="mb-4 hidden sm:flex flex-wrap items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#c7c7d1]"
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#050507]/70 px-3 py-1 backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: activeSlide.accent }} />
@@ -309,7 +353,7 @@ export function HeroExperience({
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="text-4xl font-semibold tracking-[-0.035em] text-[#f5f5f7] sm:text-6xl xl:text-[4.35rem] leading-[1.02] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+              className="text-3xl font-semibold tracking-[-0.035em] text-[#f5f5f7] sm:text-6xl xl:text-[4.35rem] leading-[1.04] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
             >
               LEVEL UP YOUR
               <br />
@@ -323,9 +367,9 @@ export function HeroExperience({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                className="mt-5 space-y-1.5"
+                className="mt-3 sm:mt-5 space-y-1.5"
               >
-                <div className="text-sm font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
+                <div className="hidden sm:block text-sm font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
                   Now Featured · {activeSlide.title}
                 </div>
                 <p className="max-w-md text-sm leading-relaxed text-[#d4d4de] sm:text-base drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
@@ -338,7 +382,7 @@ export function HeroExperience({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.25, ease: EASE_OUT_EXPO }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3"
             >
               <MagneticButton href={activeSlide.href} variant="primary">
                 Book {activeSlide.title} Rig
