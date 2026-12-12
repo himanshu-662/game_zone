@@ -47,8 +47,19 @@ export function MobileBottomNav() {
   const items = [
     { href: '/', label: 'Home', icon: Home, active: pathname === '/' },
     { href: '/trending', label: 'Trending', icon: Flame, active: pathname === '/trending' },
-    { href: '/z/cyber-arena/booking', label: 'Book', icon: CalendarCheck, active: pathname.includes('/booking'), primary: true },
-    { href: '/venues', label: 'Arenas', icon: Gamepad2, active: pathname === '/venues' || (pathname.startsWith('/z/') && !pathname.includes('/booking')) },
+    {
+      href: '/venues',
+      label: 'Book',
+      icon: CalendarCheck,
+      active: pathname === '/venues' || pathname.includes('/booking'),
+      primary: true,
+    },
+    {
+      href: '/categories',
+      label: 'Categories',
+      icon: Gamepad2,
+      active: pathname === '/categories' || (pathname.startsWith('/z/') && !pathname.includes('/booking')),
+    },
     {
       href: accountHref,
       label: accountLabel,
