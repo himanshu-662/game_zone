@@ -619,12 +619,14 @@ export function HeroExperience({
           {/* Trending Games Engaging Grid */}
           <div className="space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-                  <Flame className="h-3.5 w-3.5 text-[#5e6ad2]" />
-                  Trending Games Now Playing
-                  <Link href="/trending" className="ml-2 text-[#a5b4fc] hover:underline">
-                    View All &rarr;
+              <div className="space-y-2 flex-1 min-w-[260px]">
+                <div className="flex items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+                  <span className="inline-flex items-center gap-2">
+                    <Flame className="h-3.5 w-3.5 text-[#5e6ad2]" />
+                    Trending Games Now Playing
+                  </span>
+                  <Link href="/trending" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+                    View more &rarr;
                   </Link>
                 </div>
                 <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7] sm:text-4xl leading-[1.1]">
@@ -659,6 +661,7 @@ export function HeroExperience({
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {trendingGames
                 .filter((g) => gamePlatformFilter === 'all' || g.platform === gamePlatformFilter)
+                .slice(0, 4)
                 .map((game, idx) => (
                   <motion.div
                     key={game.id}
@@ -724,8 +727,8 @@ export function HeroExperience({
           <div className="lg:col-span-6 space-y-5">
             <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
               <span>Synchronized Floor OS</span>
-              <Link href="/platform" className="text-[#a5b4fc] hover:underline">
-                Explore Floor OS &rarr;
+              <Link href="/platform" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+                View more &rarr;
               </Link>
             </div>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7] sm:text-5xl leading-[1.08]">
@@ -827,8 +830,8 @@ export function HeroExperience({
         <div className="mx-auto max-w-7xl px-6 py-24">
           <div className="mb-10 flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
             <span>Gaming Categories</span>
-            <Link href="/categories" className="text-[#a5b4fc] hover:underline">
-              All Categories &rarr;
+            <Link href="/categories" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+              View more &rarr;
             </Link>
           </div>
 
@@ -901,8 +904,8 @@ export function HeroExperience({
         <div className="mx-auto max-w-7xl px-6 py-24">
           <div className="mb-10 flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
             <span>Core Capabilities</span>
-            <Link href="/features" className="text-[#a5b4fc] hover:underline">
-              Full Feature Matrix &rarr;
+            <Link href="/features" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+              View more &rarr;
             </Link>
           </div>
           <div className="grid gap-4 lg:grid-cols-12">
@@ -957,8 +960,8 @@ export function HeroExperience({
         <div className="mx-auto max-w-7xl px-6 py-24 space-y-8">
           <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
             <span>How It Works — Click Any Step</span>
-            <Link href="/how-it-works" className="text-[#a5b4fc] hover:underline">
-              Step-by-Step Guide &rarr;
+            <Link href="/how-it-works" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+              View more &rarr;
             </Link>
           </div>
 
@@ -1007,11 +1010,11 @@ export function HeroExperience({
       <section id="zones" className="border-t border-white/[0.06]">
         <div className="mx-auto max-w-7xl px-6 py-24 space-y-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+            <div className="flex-1">
+              <div className="flex items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
                 <span>Active Venues Catalog</span>
-                <Link href="/venues" className="text-[#a5b4fc] hover:underline">
-                  Full Directory &rarr;
+                <Link href="/venues" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+                  View more &rarr;
                 </Link>
               </div>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#f5f5f7]">
@@ -1157,8 +1160,11 @@ export function HeroExperience({
         <div className="mx-auto max-w-7xl px-6 py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5 space-y-5">
-              <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-                SaaS Packages
+              <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+                <span>SaaS Packages</span>
+                <Link href="/pricing" className="normal-case tracking-normal text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+                  View more &rarr;
+                </Link>
               </div>
               <h2 className="text-3xl font-semibold tracking-tight text-[#f5f5f7]">
                 Configurable plans for owners.
@@ -1216,11 +1222,16 @@ export function HeroExperience({
       {/* 8. FAQ */}
       <section className="border-t border-white/[0.06]">
         <div className="mx-auto max-w-4xl px-6 py-24">
-          <div className="mb-10 text-center">
-            <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">FAQ</div>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#f5f5f7]">
-              Common questions
-            </h2>
+          <div className="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">FAQ</div>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#f5f5f7]">
+                Common questions
+              </h2>
+            </div>
+            <Link href="/faq" className="text-xs font-medium text-[#a5b4fc] hover:text-[#f5f5f7] transition">
+              View more &rarr;
+            </Link>
           </div>
           <FaqAccordion />
         </div>

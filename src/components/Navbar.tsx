@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Crown, LogOut, Menu, Shield, User, X } from 'lucide-react';
+import { ChevronDown, Crown, LogOut, Menu, Shield, User, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 interface NavUser {
@@ -16,6 +16,7 @@ interface NavUser {
 export function Navbar() {
   const [user, setUser] = useState<NavUser | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -48,11 +49,103 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-6 text-xs font-medium text-[#8e8e98] lg:flex">
           <Link href="/" className="hover:text-[#f5f5f7] transition-colors">Home</Link>
+          <div
+            className="relative"
+            onMouseEnter={() => setMegaOpen(true)}
+            onMouseLeave={() => setMegaOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setMegaOpen((o) => !o)}
+              className="inline-flex items-center gap-1 py-2 hover:text-[#f5f5f7] transition-colors"
+              aria-expanded={megaOpen}
+            >
+              <span>Explore</span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${megaOpen ? 'rotate-180 text-[#f5f5f7]' : ''}`} />
+            </button>
+
+            {megaOpen && (
+              <div className="absolute left-1/2 top-full z-50 w-[640px] -translate-x-1/2 pt-2">
+                <div className="grid grid-cols-3 gap-6 rounded-3xl border border-white/[0.1] bg-[#07070b]/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
+                  <div className="space-y-2.5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5e6ad2]">
+                      Arenas &amp; Games
+                    </div>
+                    <div className="flex flex-col gap-2 text-xs">
+                      <Link href="/trending" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Trending &amp; Drops</div>
+                        <div className="text-[11px] text-[#8e8e98]">Hot games &amp; tournaments</div>
+                      </Link>
+                      <Link href="/venues" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Active Venues</div>
+                        <div className="text-[11px] text-[#8e8e98]">Browse live gaming zones</div>
+                      </Link>
+                      <Link href="/categories" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Categories</div>
+                        <div className="text-[11px] text-[#8e8e98]">PS5, RTX PC &amp; VR rigs</div>
+                      </Link>
+                      <Link href="/how-it-works" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">How It Works</div>
+                        <div className="text-[11px] text-[#8e8e98]">6-step booking &amp; QR flow</div>
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5e6ad2]">
+                      Platform SaaS
+                    </div>
+                    <div className="flex flex-col gap-2 text-xs">
+                      <Link href="/platform" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Floor OS</div>
+                        <div className="text-[11px] text-[#8e8e98]">Live multi-role sync</div>
+                      </Link>
+                      <Link href="/features" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Features</div>
+                        <div className="text-[11px] text-[#8e8e98]">Holds, UPI, QR &amp; RBAC</div>
+                      </Link>
+                      <Link href="/solutions" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Solutions</div>
+                        <div className="text-[11px] text-[#8e8e98]">For cafés &amp; esports arenas</div>
+                      </Link>
+                      <Link href="/pricing" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Pricing</div>
+                        <div className="text-[11px] text-[#8e8e98]">Standard, Premium &amp; Passes</div>
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5e6ad2]">
+                      Portals &amp; Help
+                    </div>
+                    <div className="flex flex-col gap-2 text-xs">
+                      <Link href="/account" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Customer Account</div>
+                        <div className="text-[11px] text-[#8e8e98]">QR passes &amp; bookings</div>
+                      </Link>
+                      <Link href="/admin" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Admin Desk</div>
+                        <div className="text-[11px] text-[#8e8e98]">Check-in &amp; floor ops</div>
+                      </Link>
+                      <Link href="/faq" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">FAQ</div>
+                        <div className="text-[11px] text-[#8e8e98]">Common questions</div>
+                      </Link>
+                      <Link href="/contact" onClick={() => setMegaOpen(false)} className="rounded-xl p-2 hover:bg-white/[0.04] transition">
+                        <div className="font-medium text-[#f5f5f7]">Contact</div>
+                        <div className="text-[11px] text-[#8e8e98]">Onboarding &amp; support</div>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          <Link href="/trending" className="hover:text-[#f5f5f7] transition-colors">Trending</Link>
+          <Link href="/venues" className="hover:text-[#f5f5f7] transition-colors">Venues</Link>
           <Link href="/features" className="hover:text-[#f5f5f7] transition-colors">Features</Link>
-          <Link href="/solutions" className="hover:text-[#f5f5f7] transition-colors">Solutions</Link>
           <Link href="/pricing" className="hover:text-[#f5f5f7] transition-colors">Pricing</Link>
-          <Link href="/about" className="hover:text-[#f5f5f7] transition-colors">About</Link>
-          <Link href="/contact" className="hover:text-[#f5f5f7] transition-colors">Contact</Link>
         </nav>
 
         <div className="flex items-center gap-2.5 text-xs">
@@ -119,12 +212,15 @@ export function Navbar() {
           <div className="grid grid-cols-2 gap-2 text-sm text-[#c7c7d1]">
             {[
               ['/', 'Home'],
+              ['/trending', 'Trending & Drops'],
+              ['/venues', 'Active Venues'],
+              ['/categories', 'Categories'],
+              ['/platform', 'Floor OS'],
+              ['/how-it-works', 'How It Works'],
               ['/features', 'Features'],
-              ['/solutions', 'Solutions'],
               ['/pricing', 'Pricing'],
-              ['/about', 'About'],
-              ['/contact', 'Contact'],
               ['/faq', 'FAQ'],
+              ['/contact', 'Contact'],
               ...(user ? [['/account', 'My Account']] : [['/login', 'Sign In']]),
             ].map(([href, label]) => (
               <Link
