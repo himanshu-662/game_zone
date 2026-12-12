@@ -14,18 +14,22 @@ export function Footer() {
         </div>
 
         <div className="space-y-2.5">
-          <div className="font-semibold text-[#f5f5f7]">Product</div>
+          <div className="font-semibold text-[#f5f5f7]">Explore</div>
           <div className="flex flex-col gap-2">
-            <Link href="/features" className="hover:text-[#f5f5f7] transition">Features</Link>
-            <Link href="/solutions" className="hover:text-[#f5f5f7] transition">Solutions</Link>
-            <Link href="/pricing" className="hover:text-[#f5f5f7] transition">Pricing</Link>
-            <Link href="/z/cyber-arena" className="hover:text-[#f5f5f7] transition">Live Storefront</Link>
+            <Link href="/trending" className="hover:text-[#f5f5f7] transition">Trending &amp; Drops</Link>
+            <Link href="/venues" className="hover:text-[#f5f5f7] transition">Active Venues</Link>
+            <Link href="/categories" className="hover:text-[#f5f5f7] transition">Categories</Link>
+            <Link href="/platform" className="hover:text-[#f5f5f7] transition">Floor OS</Link>
+            <Link href="/how-it-works" className="hover:text-[#f5f5f7] transition">How It Works</Link>
           </div>
         </div>
 
         <div className="space-y-2.5">
-          <div className="font-semibold text-[#f5f5f7]">Company</div>
+          <div className="font-semibold text-[#f5f5f7]">Platform</div>
           <div className="flex flex-col gap-2">
+            <Link href="/features" className="hover:text-[#f5f5f7] transition">Features</Link>
+            <Link href="/solutions" className="hover:text-[#f5f5f7] transition">Solutions</Link>
+            <Link href="/pricing" className="hover:text-[#f5f5f7] transition">Pricing</Link>
             <Link href="/about" className="hover:text-[#f5f5f7] transition">About</Link>
             <Link href="/faq" className="hover:text-[#f5f5f7] transition">FAQ</Link>
             <Link href="/contact" className="hover:text-[#f5f5f7] transition">Contact</Link>

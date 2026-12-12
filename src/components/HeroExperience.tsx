@@ -623,6 +623,9 @@ export function HeroExperience({
                 <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
                   <Flame className="h-3.5 w-3.5 text-[#5e6ad2]" />
                   Trending Games Now Playing
+                  <Link href="/trending" className="ml-2 text-[#a5b4fc] hover:underline">
+                    View All &rarr;
+                  </Link>
                 </div>
                 <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7] sm:text-4xl leading-[1.1]">
                   Jump into the most-booked titles across live arenas.
@@ -719,8 +722,11 @@ export function HeroExperience({
       <section className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-              Synchronized Floor OS
+            <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+              <span>Synchronized Floor OS</span>
+              <Link href="/platform" className="text-[#a5b4fc] hover:underline">
+                Explore Floor OS &rarr;
+              </Link>
             </div>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7] sm:text-5xl leading-[1.08]">
               One timeline from mobile checkout to reception check-in.
@@ -819,8 +825,11 @@ export function HeroExperience({
       {/* 3. GAMING CATEGORIES — INTERACTIVE SPLIT-STAGE (NO CARD GRID) */}
       <section className="border-t border-white/[0.06]">
         <div className="mx-auto max-w-7xl px-6 py-24">
-          <div className="mb-10 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-            Gaming Categories
+          <div className="mb-10 flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+            <span>Gaming Categories</span>
+            <Link href="/categories" className="text-[#a5b4fc] hover:underline">
+              All Categories &rarr;
+            </Link>
           </div>
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -890,8 +899,11 @@ export function HeroExperience({
       {/* 4. KEY PLATFORM FEATURES — ASYMMETRIC SPOTLIGHT BENTO */}
       <section className="border-t border-white/[0.06]">
         <div className="mx-auto max-w-7xl px-6 py-24">
-          <div className="mb-10 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-            Core Capabilities
+          <div className="mb-10 flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+            <span>Core Capabilities</span>
+            <Link href="/features" className="text-[#a5b4fc] hover:underline">
+              Full Feature Matrix &rarr;
+            </Link>
           </div>
           <div className="grid gap-4 lg:grid-cols-12">
             <SpotlightSurface className="lg:col-span-7 rounded-3xl border border-white/[0.08] bg-white/[0.02] p-8">
@@ -943,8 +955,11 @@ export function HeroExperience({
       {/* 5. HOW IT WORKS — INTERACTIVE TIMELINE SCRUBBER */}
       <section className="border-t border-white/[0.06]">
         <div className="mx-auto max-w-7xl px-6 py-24 space-y-8">
-          <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-            How It Works — Click Any Step
+          <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+            <span>How It Works — Click Any Step</span>
+            <Link href="/how-it-works" className="text-[#a5b4fc] hover:underline">
+              Step-by-Step Guide &rarr;
+            </Link>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -993,8 +1008,11 @@ export function HeroExperience({
         <div className="mx-auto max-w-7xl px-6 py-24 space-y-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <div className="text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
-                Active Venues Catalog
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[#8e8e98]">
+                <span>Active Venues Catalog</span>
+                <Link href="/venues" className="text-[#a5b4fc] hover:underline">
+                  Full Directory &rarr;
+                </Link>
               </div>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#f5f5f7]">
                 Explore {zones.length} gaming arenas
